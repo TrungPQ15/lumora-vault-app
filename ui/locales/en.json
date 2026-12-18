@@ -91,5 +91,18 @@
   "settings.language": "Language",
   "settings.about": "About",
   "settings.about_body": "Lumora Vault is open source. Documents, passages and conversations are stored only in this computer's app data folder.",
-  "settings.version": "Version {version}"
+  "settings.version": "Version {version}",
+  "error.with_detail": "{summary}: {detail}",
+  "error.runtime_unavailable": "Ollama is not running. Start it, then try again.",
+  "error.model_error": "The model could not answer",
+  "error.not_found": "This item no longer exists.",
+  "error.invalid_input": "Please check what you entered",
+  "error.document_error": "A document could not be read",
+  "error.vector_store_error": "The search index could not be updated.",
+  "error.database_error": "The vault database could not be read or saved.",
+  "error.io_error": "A file or folder could not be read.",
+  "error.json_error": "The app received data it did not understand.",
+  "error.dialog": "The folder picker could not be opened.",
+  "error.opener": "The file could not be shown in its folder.",
+  "error.unexpected": "Something went wrong"
 }

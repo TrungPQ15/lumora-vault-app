@@ -19,7 +19,7 @@ pub fn SettingsPage() -> impl IntoView {
     spawn_local(async move {
         match api::get_settings().await {
             Ok(saved) => settings.set(Some(saved)),
-            Err(error) => state.fail(error.to_string()),
+            Err(error) => state.fail(error),
         }
     });
     state.refresh_runtime();
@@ -35,7 +35,7 @@ pub fn SettingsPage() -> impl IntoView {
                     settings.set(Some(saved));
                     state.inform(i18n.t("settings.saved"));
                 }
-                Err(error) => state.fail(error.to_string()),
+                Err(error) => state.fail(error),
             }
             saving.set(false);
         });
