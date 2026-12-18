@@ -3,8 +3,8 @@
 use leptos::prelude::*;
 use leptos::task::spawn_local;
 
-use crate::api;
-use crate::i18n::{I18n, Locale, use_i18n};
+use crate::api::{self, ApiError};
+use crate::i18n::{I18n, Locale, describe_error, use_i18n};
 use crate::icons::{Icon, Svg};
 use crate::pages::{AskPage, CollectionsPage, SettingsPage, WorkflowsPage};
 use crate::types::{CollectionSummary, RuntimeStatus};
@@ -51,6 +51,7 @@ pub struct AppState {
     pub collections: RwSignal<Vec<CollectionSummary>>,
     pub runtime: RwSignal<Option<RuntimeStatus>>,
     pub notice: RwSignal<Option<Notice>>,
+    pub i18n: I18n,
 }
 
 /// A message shown at the top of the window.
@@ -65,7 +66,7 @@ impl AppState {
         spawn_local(async move {
             match api::list_collections().await {
                 Ok(list) => self.collections.set(list),
-                Err(error) => self.fail(error.to_string()),
+                Err(error) => self.fail(error),
             }
         });
     }
@@ -78,7 +79,13 @@ impl AppState {
         });
     }
 
-    pub fn fail(self, text: String) {
+    /// Show an error from the shell in the interface language.
+    pub fn fail(self, error: ApiError) {
+        let text = describe_error(
+            self.i18n.locale.get_untracked(),
+            &error.code,
+            &error.message,
+        );
         self.notice.set(Some(Notice { text, error: true }));
     }
 
@@ -102,6 +109,7 @@ pub fn App() -> impl IntoView {
         collections: RwSignal::new(Vec::new()),
         runtime: RwSignal::new(None),
         notice: RwSignal::new(None),
+        i18n,
     };
     provide_context(state);
     state.refresh_collections();

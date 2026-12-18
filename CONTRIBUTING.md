@@ -27,6 +27,24 @@ cargo clippy -p lumora-vault-app --all-targets -- -D warnings
 cargo test --workspace
 ```
 
+## Branch flow
+
+| Branch        | Holds                         | Receives pull requests from         |
+| ------------- | ----------------------------- | ----------------------------------- |
+| `develop`     | the next changes (default)    | work branches, and `main` merged back |
+| `staging`     | the release candidate         | `develop` only                      |
+| `main`        | released versions             | `staging` only                      |
+
+1. Branch from `develop`: `feature/<topic>`, `fix/<topic>`, `docs/<topic>`,
+   `chore/<topic>`.
+2. Open a pull request into `develop`. Squash-merge it once the checks pass.
+3. To release, open a pull request from `develop` into `staging`, install the
+   release candidate built by `staging-cd` on each system, then open one from `staging` into
+   `main`. Use merge commits for these two, so the branches share history.
+4. After a release, merge `main` back into `develop` if they differ.
+
+The `branch-flow` check fails a pull request that skips a step.
+
 ## Pull requests
 
 - Keep each pull request to one change. Add a screenshot for interface changes.
@@ -34,6 +52,21 @@ cargo test --workspace
   `feat: …`, `fix: …`, `docs: …`, `refactor: …`, `test: …`, `ci: …`, `chore: …`.
   Releases and installers are created from them automatically.
 - Code, comments and documentation are written in English.
+- Read [docs/coding-rules.md](docs/coding-rules.md) and
+  [docs/extending.md](docs/extending.md).
+
+## Branch rules
+
+[`.github/rulesets`](.github/rulesets) holds one ruleset per long-lived branch.
+A maintainer imports each file once under **Settings → Rules → Rulesets → New
+ruleset → Import a ruleset**. Each one:
+
+- blocks deleting the branch and force pushes;
+- requires a pull request, with every review conversation resolved;
+- requires the checks `Branch flow`, `checks / Build` and `checks / Tests`.
+
+`develop` accepts squash and merge commits; `staging` and `main` accept merge
+commits only.
 
 ## Interface rules
 

@@ -1,6 +1,13 @@
 ## What changed
 
-<!-- A short description of the change and why it is needed. -->
+<!-- A short description of the change and why it is needed. Add a screenshot for interface changes. -->
+
+## Branch flow
+
+<!-- work branch -> develop -> staging -> main. The branch-flow check fails other directions. -->
+
+- [ ] Targets the right branch (`develop` for changes, `staging` or `main` only to promote a release)
+- [ ] Title follows Conventional Commits (`feat: …`, `fix: …`, `docs: …`)
 
 ## How it was tested
 
@@ -8,4 +15,5 @@
 - [ ] `cargo clippy -p lumora-vault-ui --target wasm32-unknown-unknown -- -D warnings`
 - [ ] `cargo clippy -p lumora-vault-app --all-targets -- -D warnings`
 - [ ] `cargo test --workspace`
-- [ ] Tried in `cargo tauri dev` (for interface changes, with a screenshot)
+- [ ] Checked in `cargo tauri dev`, light and dark themes, two languages
+- [ ] New text added to all five locale files

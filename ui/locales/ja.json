@@ -91,5 +91,18 @@
   "settings.language": "言語",
   "settings.about": "このアプリについて",
   "settings.about_body": "Lumora Vault はオープンソースです。ドキュメント、段落、会話はこのパソコンのアプリデータフォルダーにのみ保存されます。",
-  "settings.version": "バージョン {version}"
+  "settings.version": "バージョン {version}",
+  "error.with_detail": "{summary}：{detail}",
+  "error.runtime_unavailable": "Ollama が起動していません。起動してからもう一度お試しください。",
+  "error.model_error": "モデルが回答できませんでした",
+  "error.not_found": "この項目はもう存在しません。",
+  "error.invalid_input": "入力内容を確認してください",
+  "error.document_error": "ドキュメントを読み込めませんでした",
+  "error.vector_store_error": "検索インデックスを更新できませんでした。",
+  "error.database_error": "データベースの読み込みまたは保存ができませんでした。",
+  "error.io_error": "ファイルまたはフォルダーを読み込めませんでした。",
+  "error.json_error": "アプリが理解できないデータを受け取りました。",
+  "error.dialog": "フォルダー選択画面を開けませんでした。",
+  "error.opener": "ファイルをフォルダーで表示できませんでした。",
+  "error.unexpected": "問題が発生しました"
 }

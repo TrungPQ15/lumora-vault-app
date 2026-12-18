@@ -31,7 +31,7 @@ pub fn CollectionsPage() -> impl IntoView {
                     selected.set(Some(collection.id));
                     state.refresh_collections();
                 }
-                Err(error) => state.fail(error.to_string()),
+                Err(error) => state.fail(error),
             }
             creating.set(false);
         });
@@ -150,7 +150,7 @@ fn CollectionDetail(
         spawn_local(async move {
             match api::list_documents(&id.get_value()).await {
                 Ok(list) => documents.set(list),
-                Err(error) => state.fail(error.to_string()),
+                Err(error) => state.fail(error),
             }
         });
     };
@@ -164,7 +164,7 @@ fn CollectionDetail(
             let folder = match api::pick_folder().await {
                 Ok(Some(folder)) => folder,
                 Ok(None) => return,
-                Err(error) => return state.fail(error.to_string()),
+                Err(error) => return state.fail(error),
             };
             ingesting.set(true);
             report.set(None);
@@ -173,7 +173,7 @@ fn CollectionDetail(
                 api::ingest(&id.get_value(), &folder, move |p| progress.set(Some(p))).await;
             match result {
                 Ok(done) => report.set(Some(done)),
-                Err(error) => state.fail(error.to_string()),
+                Err(error) => state.fail(error),
             }
             ingesting.set(false);
             progress.set(None);
@@ -198,7 +198,7 @@ fn CollectionDetail(
                     selected.set(None);
                     state.refresh_collections();
                 }
-                Err(error) => state.fail(error.to_string()),
+                Err(error) => state.fail(error),
             }
         });
     };
@@ -210,7 +210,7 @@ fn CollectionDetail(
                     load_documents();
                     state.refresh_collections();
                 }
-                Err(error) => state.fail(error.to_string()),
+                Err(error) => state.fail(error),
             }
         });
     };

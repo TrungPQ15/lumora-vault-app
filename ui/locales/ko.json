@@ -91,5 +91,18 @@
   "settings.language": "언어",
   "settings.about": "정보",
   "settings.about_body": "Lumora Vault는 오픈 소스입니다. 문서, 단락, 대화는 이 컴퓨터의 앱 데이터 폴더에만 저장됩니다.",
-  "settings.version": "버전 {version}"
+  "settings.version": "버전 {version}",
+  "error.with_detail": "{summary}: {detail}",
+  "error.runtime_unavailable": "Ollama가 실행 중이 아닙니다. 실행한 후 다시 시도하세요.",
+  "error.model_error": "모델이 답변하지 못했습니다",
+  "error.not_found": "이 항목은 더 이상 존재하지 않습니다.",
+  "error.invalid_input": "입력한 내용을 확인해 주세요",
+  "error.document_error": "문서를 읽을 수 없습니다",
+  "error.vector_store_error": "검색 인덱스를 업데이트할 수 없습니다.",
+  "error.database_error": "데이터베이스를 읽거나 저장할 수 없습니다.",
+  "error.io_error": "파일이나 폴더를 읽을 수 없습니다.",
+  "error.json_error": "앱이 이해할 수 없는 데이터를 받았습니다.",
+  "error.dialog": "폴더 선택 창을 열 수 없습니다.",
+  "error.opener": "폴더에서 파일을 표시할 수 없습니다.",
+  "error.unexpected": "문제가 발생했습니다"
 }
