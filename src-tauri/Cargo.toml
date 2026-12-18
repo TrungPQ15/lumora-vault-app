@@ -1,0 +1,29 @@
+[package]
+name = "lumora-vault-app"
+description = "Lumora Vault desktop app: a private AI workspace on your computer."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[lib]
+name = "lumora_vault_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8.1", features = [] }
+
+[dependencies]
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tauri = { version = "2.13.1", features = [] }
+tauri-plugin-dialog = "2.9.0"
+tauri-plugin-opener = "2.7.3"
+tokio = { version = "1.54.2", features = ["sync"] }
+vault-core = { path = "../../lumora-vault/crates/vault-core" }
+
+[dev-dependencies]
+tokio = { version = "1.54.2", features = ["macros", "rt"] }

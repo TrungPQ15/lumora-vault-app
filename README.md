@@ -1,1 +1,115 @@
-# lumora-vault-app
+# Lumora Vault
+
+[![CI](https://github.com/TrungPQ15/lumora-vault-app/actions/workflows/ci.yml/badge.svg)](https://github.com/TrungPQ15/lumora-vault-app/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/TrungPQ15/lumora-vault-app?sort=semver)](https://github.com/TrungPQ15/lumora-vault-app/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Rust 2024](https://img.shields.io/badge/rust-2024_edition-orange.svg)
+![Tauri 2](https://img.shields.io/badge/tauri-2-24c8db.svg)
+![Leptos 0.8](https://img.shields.io/badge/leptos-0.8-ef3939.svg)
+
+**A private AI workspace on your computer.** Ask questions about your own
+documents and get answers that cite their sources, and run multi-step agent
+workflows on that knowledge. No cloud, no API keys, no account: your files
+never leave your machine.
+
+This is the desktop app for macOS, Windows and Linux. It is written in Rust end
+to end: a [Leptos](https://leptos.dev) interface compiled to WebAssembly, in a
+[Tauri](https://tauri.app) shell that runs the
+[Lumora Vault engine](https://github.com/TrungPQ15/lumora-vault) in the same
+process.
+
+![Asking a question about a product handbook, with the cited source opened](docs/screenshots/ask-light.png)
+
+<details>
+<summary>More screenshots</summary>
+
+![Workflows in the dark theme](docs/screenshots/workflows-dark.png)
+![Collections](docs/screenshots/collections-light.png)
+
+</details>
+
+## Features
+
+- **Ask**: questions over a collection of documents, with streamed answers and
+  numbered citations you can open to see the passage and the file.
+- **Collections**: add whole folders of Markdown, text, PDF and source code.
+  Re-reading a folder only processes changed files.
+- **Workflows**: multi-agent pipelines that hand their work from one agent to
+  the next, shown live step by step:
+  - *Software delivery*: Business Analyst → Solution Architect → Tech Lead →
+    Software Engineer → QA Engineer → Reviewer.
+  - *Research brief*: Researcher → Writer → Editor.
+- **Offline**: models run in [Ollama](https://ollama.com); metadata in SQLite
+  and vectors in LanceDB, inside the app's data folder. No Docker, no server.
+- **Five languages**: English, Tiếng Việt, 中文, 日本語 and 한국어, with light
+  and dark themes.
+
+## Install
+
+1. Install [Ollama](https://ollama.com/download) and pull the default models:
+
+   ```sh
+   ollama pull qwen3:8b
+   ollama pull nomic-embed-text
+   ```
+
+2. Download the installer for your system from the
+   [releases page](https://github.com/TrungPQ15/lumora-vault-app/releases):
+   `.dmg` for macOS, `.msi` or `.exe` for Windows, `.AppImage`, `.deb` or
+   `.rpm` for Linux.
+
+3. Open Lumora Vault, create a collection, add a folder and ask a question.
+   **Settings** shows whether Ollama is running and lets you choose other
+   installed models.
+
+The installers are not code-signed yet. On macOS, open the app with right-click
+→ **Open** the first time; on Windows, choose **More info → Run anyway**.
+
+To use Ollama on another address, start the app with
+`LUMORA_VAULT_OLLAMA_URL`, for example `http://192.168.1.20:11434`.
+
+## Where data is stored
+
+Everything is kept in the app data folder, and nothing is sent anywhere else
+than the Ollama address above:
+
+| System  | Folder                                              |
+| ------- | --------------------------------------------------- |
+| macOS   | `~/Library/Application Support/com.lumora.vault`    |
+| Windows | `%APPDATA%\com.lumora.vault`                        |
+| Linux   | `~/.local/share/com.lumora.vault`                   |
+
+Deleting that folder resets the app.
+
+## Build from source
+
+You need Rust 1.100 or newer, the
+[Tauri prerequisites](https://tauri.app/start/prerequisites/) for your system,
+the WebAssembly target, Trunk and the Tauri CLI:
+
+```sh
+rustup target add wasm32-unknown-unknown
+cargo install trunk tauri-cli --locked
+cargo tauri dev      # run with hot reload
+cargo tauri build    # build an installer into target/release/bundle
+```
+
+See [docs/architecture.md](docs/architecture.md) for how the pieces fit and
+[CONTRIBUTING.md](CONTRIBUTING.md) for checks to run before a pull request.
+
+## Project layout
+
+```text
+ui/          Leptos interface (WebAssembly), styles, locales, icons
+src-tauri/   Tauri shell: window, commands, folder picker, bundling
+docs/        Architecture notes
+```
+
+## Related
+
+- [lumora-vault](https://github.com/TrungPQ15/lumora-vault): the engine
+  (`vault-core`) and a local HTTP API for scripts and other tools.
+
+## License
+
+[MIT](LICENSE)

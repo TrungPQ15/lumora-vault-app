@@ -1,0 +1,26 @@
+[workspace]
+resolver = "3"
+members = ["ui", "src-tauri"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+repository = "https://github.com/TrungPQ15/lumora-vault-app"
+authors = ["Pham Quoc Trung"]
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
+
+# Dependencies such as LanceDB are large; leaving their debug info out keeps
+# local and CI builds several times smaller and faster to link.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
