@@ -1,0 +1,77 @@
+name: checks
+
+# Shared checks, called by develop-ci.yml and main-pr-ci.yml. The rulesets require "checks / Build" and
+# "checks / Tests", so a pull request cannot merge unless both crates are formatted and lint-free, the
+# interface builds to WebAssembly, no secret leaked, and every test passes.
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -D warnings
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # The secret scan reads the history.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+          targets: wasm32-unknown-unknown
+      - name: Install system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libxdo-dev libssl-dev \
+            libayatana-appindicator3-dev librsvg2-dev
+      - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: trunk
+      - name: Check formatting
+        run: cargo fmt --all --check
+      - name: Clippy (interface)
+        run: cargo clippy -p lumora-vault-ui --target wasm32-unknown-unknown --locked
+      - name: Build the interface
+        working-directory: ui
+        run: trunk build --release
+      - name: Clippy (desktop shell)
+        run: cargo clippy -p lumora-vault-app --all-targets --locked
+      - name: Scan for leaked secrets
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: "false"
+          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: "false"
+
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libxdo-dev libssl-dev \
+            libayatana-appindicator3-dev librsvg2-dev
+      - uses: Swatinem/rust-cache@v2
+      - name: Placeholder interface
+        # The shell embeds ui/dist at compile time; its tests do not need the real interface.
+        run: mkdir -p ui/dist && echo '<!doctype html>' > ui/dist/index.html
+      - name: Test
+        run: cargo test --workspace --locked

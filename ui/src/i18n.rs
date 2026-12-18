@@ -90,6 +90,33 @@ pub fn translate_with(locale: Locale, key: &str, args: &[(&str, String)]) -> Str
         })
 }
 
+/// Error codes whose engine message adds useful detail (a file, a model, the
+/// field that was wrong) after the translated summary.
+const DETAILED_ERRORS: [&str; 3] = ["model_error", "document_error", "invalid_input"];
+
+/// A translated sentence for an error `code` from the shell, falling back to
+/// the engine's `message` for codes the interface does not know.
+pub fn describe_error(locale: Locale, code: &str, message: &str) -> String {
+    let code = match code {
+        "encode" | "decode" => "json_error",
+        other => other,
+    };
+    let key = format!("error.{code}");
+    if !Locale::En.messages().contains_key(&key) {
+        return message.to_owned();
+    }
+    let summary = translate(locale, &key);
+    if DETAILED_ERRORS.contains(&code) && !message.is_empty() {
+        translate_with(
+            locale,
+            "error.with_detail",
+            &[("summary", summary), ("detail", message.to_owned())],
+        )
+    } else {
+        summary
+    }
+}
+
 /// The interface language, shared through Leptos context.
 #[derive(Clone, Copy)]
 pub struct I18n {
@@ -175,6 +202,26 @@ mod tests {
                 );
             }
         }
+    }
+
+    #[test]
+    fn describes_errors_in_the_chosen_language() {
+        assert_eq!(
+            describe_error(Locale::Vi, "runtime_unavailable", "connection refused"),
+            "Ollama chưa chạy. Hãy mở Ollama rồi thử lại."
+        );
+        assert_eq!(
+            describe_error(Locale::En, "document_error", "notes.pdf: damaged"),
+            "A document could not be read: notes.pdf: damaged"
+        );
+        assert_eq!(
+            describe_error(Locale::Ja, "decode", "bad json"),
+            translate(Locale::Ja, "error.json_error")
+        );
+        assert_eq!(
+            describe_error(Locale::Ko, "brand_new", "raw text"),
+            "raw text"
+        );
     }
 
     #[test]

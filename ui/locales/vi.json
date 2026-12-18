@@ -91,5 +91,18 @@
   "settings.language": "Ngôn ngữ",
   "settings.about": "Giới thiệu",
   "settings.about_body": "Lumora Vault là phần mềm mã nguồn mở. Tài liệu, các đoạn và cuộc trò chuyện chỉ được lưu trong thư mục dữ liệu ứng dụng trên máy này.",
-  "settings.version": "Phiên bản {version}"
+  "settings.version": "Phiên bản {version}",
+  "error.with_detail": "{summary}: {detail}",
+  "error.runtime_unavailable": "Ollama chưa chạy. Hãy mở Ollama rồi thử lại.",
+  "error.model_error": "Mô hình không trả lời được",
+  "error.not_found": "Mục này không còn tồn tại.",
+  "error.invalid_input": "Vui lòng kiểm tra lại nội dung đã nhập",
+  "error.document_error": "Không đọc được tài liệu",
+  "error.vector_store_error": "Không cập nhật được chỉ mục tìm kiếm.",
+  "error.database_error": "Không đọc hoặc lưu được cơ sở dữ liệu của vault.",
+  "error.io_error": "Không đọc được tệp hoặc thư mục.",
+  "error.json_error": "Ứng dụng nhận được dữ liệu không đọc được.",
+  "error.dialog": "Không mở được hộp chọn thư mục.",
+  "error.opener": "Không mở được thư mục chứa tệp.",
+  "error.unexpected": "Đã có lỗi xảy ra"
 }
