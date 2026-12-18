@@ -1,0 +1,24 @@
+name: staging-cd
+
+# Pushes to staging: build the installers for every platform as a release candidate. They are kept as
+# workflow artifacts for 14 days, so the app can be tried on each system before it is promoted to main.
+
+on:
+  push:
+    branches:
+      - staging
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: staging-cd
+  cancel-in-progress: true
+
+jobs:
+  candidate:
+    uses: ./.github/workflows/installers.yml
+    with:
+      ref: ${{ github.sha }}
+    secrets: inherit
