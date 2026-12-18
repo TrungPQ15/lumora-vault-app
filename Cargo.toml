@@ -10,9 +10,10 @@ license = "MIT"
 repository = "https://github.com/TrungPQ15/lumora-vault-app"
 authors = ["Pham Quoc Trung"]
 
+# Thin LTO keeps most of the size and speed gain of full LTO while building
+# the large dependency tree (LanceDB, DataFusion) several times faster.
 [profile.release]
-codegen-units = 1
-lto = true
+lto = "thin"
 opt-level = "s"
 panic = "abort"
 strip = true
