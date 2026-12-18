@@ -68,7 +68,7 @@ pub fn WorkflowsPage() -> impl IntoView {
                 }
                 workflows.set(list);
             }
-            Err(error) => state.fail(error.to_string()),
+            Err(error) => state.fail(error),
         }
     });
     load_runs();
@@ -118,7 +118,7 @@ pub fn WorkflowsPage() -> impl IntoView {
             })
             .await;
             if let Err(error) = result {
-                state.fail(error.to_string());
+                state.fail(error);
             }
             running.set(false);
             load_runs();
@@ -148,7 +148,7 @@ pub fn WorkflowsPage() -> impl IntoView {
                     steps.set(live);
                     outcome.set(Some((saved.status, saved.error.clone())));
                 }
-                Err(error) => state.fail(error.to_string()),
+                Err(error) => state.fail(error),
             }
         });
     };
@@ -157,7 +157,7 @@ pub fn WorkflowsPage() -> impl IntoView {
         spawn_local(async move {
             match api::delete_run(&id).await {
                 Ok(()) => load_runs(),
-                Err(error) => state.fail(error.to_string()),
+                Err(error) => state.fail(error),
             }
         });
     };

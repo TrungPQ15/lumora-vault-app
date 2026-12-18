@@ -30,7 +30,7 @@ pub fn AskPage() -> impl IntoView {
         spawn_local(async move {
             match api::list_conversations().await {
                 Ok(list) => conversations.set(list),
-                Err(error) => state.fail(error.to_string()),
+                Err(error) => state.fail(error),
             }
         });
     };
@@ -42,7 +42,7 @@ pub fn AskPage() -> impl IntoView {
         spawn_local(async move {
             match api::conversation_messages(&conversation.id).await {
                 Ok(list) => messages.set(list),
-                Err(error) => state.fail(error.to_string()),
+                Err(error) => state.fail(error),
             }
         });
     };
@@ -62,7 +62,7 @@ pub fn AskPage() -> impl IntoView {
                     }
                     load_conversations();
                 }
-                Err(error) => state.fail(error.to_string()),
+                Err(error) => state.fail(error),
             }
         });
     };
@@ -99,7 +99,7 @@ pub fn AskPage() -> impl IntoView {
                 }
                 Err(error) => {
                     question.set(request.question.clone());
-                    state.fail(error.to_string());
+                    state.fail(error);
                 }
             }
             pending_question.set(None);
@@ -332,7 +332,7 @@ fn Citations(citations: Vec<Citation>) -> impl IntoView {
                                             let path = path.clone();
                                             spawn_local(async move {
                                                 if let Err(error) = api::reveal_path(&path).await {
-                                                    state.fail(error.to_string());
+                                                    state.fail(error);
                                                 }
                                             });
                                         }

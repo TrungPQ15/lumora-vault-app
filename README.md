@@ -1,6 +1,7 @@
 # Lumora Vault
 
-[![CI](https://github.com/TrungPQ15/lumora-vault-app/actions/workflows/ci.yml/badge.svg)](https://github.com/TrungPQ15/lumora-vault-app/actions/workflows/ci.yml)
+[![develop-ci](https://github.com/TrungPQ15/lumora-vault-app/actions/workflows/develop-ci.yml/badge.svg?branch=develop)](https://github.com/TrungPQ15/lumora-vault-app/actions/workflows/develop-ci.yml)
+[![main-release](https://github.com/TrungPQ15/lumora-vault-app/actions/workflows/main-release.yml/badge.svg)](https://github.com/TrungPQ15/lumora-vault-app/actions/workflows/main-release.yml)
 [![Release](https://img.shields.io/github/v/release/TrungPQ15/lumora-vault-app?sort=semver)](https://github.com/TrungPQ15/lumora-vault-app/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Rust 2024](https://img.shields.io/badge/rust-2024_edition-orange.svg)
@@ -94,15 +95,41 @@ cargo tauri dev      # run with hot reload
 cargo tauri build    # build an installer into target/release/bundle
 ```
 
-See [docs/architecture.md](docs/architecture.md) for how the pieces fit and
-[CONTRIBUTING.md](CONTRIBUTING.md) for checks to run before a pull request.
+See [docs/architecture.md](docs/architecture.md) for how the pieces fit,
+[docs/extending.md](docs/extending.md) to add a page, a command or a language,
+and [CONTRIBUTING.md](CONTRIBUTING.md) for the checks to run before a pull
+request.
+
+## Branches and releases
+
+Work goes from a branch to `develop`, then `staging`, then `main`, always by
+pull request:
+
+```text
+feature/…  ──PR──▶  develop  ──PR──▶  staging  ──PR──▶  main  ──▶  vX.Y.Z + installers
+   fix/…                                                  │
+                    develop  ◀─────────PR (merge back)────┘
+```
+
+| Workflow           | Runs on                                    | Does                                                                   |
+| ------------------ | ------------------------------------------ | ---------------------------------------------------------------------- |
+| `branch-flow.yml`  | pull requests into the three branches      | Fails a pull request that skips a step, such as a feature into `main`  |
+| `develop-ci.yml`   | pull requests into and pushes to `develop` | `checks.yml`: format, clippy for WebAssembly and desktop, Trunk build, secret scan, tests |
+| `main-pr-ci.yml`   | pull requests into `staging` and `main`    | The same checks, as the release gate                                   |
+| `staging-cd.yml`   | pushes to `staging`                        | Builds release-candidate installers for every platform (artifacts)     |
+| `main-release.yml` | pushes to `main`                           | semantic-release creates `vX.Y.Z`; tauri-action attaches the installers |
+
+The rulesets in [`.github/rulesets`](.github/rulesets) protect the three
+branches; see [CONTRIBUTING.md](CONTRIBUTING.md#branch-rules).
 
 ## Project layout
 
 ```text
 ui/          Leptos interface (WebAssembly), styles, locales, icons
 src-tauri/   Tauri shell: window, commands, folder picker, bundling
-docs/        Architecture notes
+docs/        Architecture, coding rules, extending, screenshots
+.github/     Workflows, rulesets, templates and agent instructions
+.agents/     Agent skills (see CLAUDE.md)
 ```
 
 ## Related

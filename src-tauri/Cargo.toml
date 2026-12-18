@@ -23,7 +23,7 @@ tauri = { version = "2.13.1", features = [] }
 tauri-plugin-dialog = "2.9.0"
 tauri-plugin-opener = "2.7.3"
 tokio = { version = "1.54.2", features = ["sync"] }
-vault-core = { path = "../../lumora-vault/crates/vault-core" }
+vault-core = { git = "https://github.com/TrungPQ15/lumora-vault", tag = "v1.0.0" }
 
 [dev-dependencies]
 tokio = { version = "1.54.2", features = ["macros", "rt"] }
