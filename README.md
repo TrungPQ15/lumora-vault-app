@@ -26,6 +26,8 @@ process.
 
 ![Workflows in the dark theme](docs/screenshots/workflows-dark.png)
 ![Collections](docs/screenshots/collections-light.png)
+![Settings: model runtime, models and answer options](docs/screenshots/settings-light.png)
+![The interface in Vietnamese](docs/screenshots/ask-vi.png)
 
 </details>
 
