@@ -91,6 +91,10 @@ jobs:
         uses: tauri-apps/tauri-action@v1
         with:
           args: --target ${{ matrix.target }}
+      - name: Check the signature of the Mac app
+        # Without a sealed signature, Macs with Apple silicon call a downloaded app damaged.
+        if: runner.os == 'macOS'
+        run: codesign --verify --deep --strict --verbose=2 target/${{ matrix.target }}/release/bundle/macos/*.app
       - name: Keep as an artifact
         if: ${{ !inputs.release }}
         uses: actions/upload-artifact@v7
