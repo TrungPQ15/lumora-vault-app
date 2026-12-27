@@ -154,10 +154,13 @@ docs/        Architecture, coding rules, extending, screenshots
 
 ## Support the project
 
+[![Buy me a coffee](docs/buy-me-a-coffee.svg)](https://github.com/sponsors/TrungPQ15?frequency=one-time)
+
 Lumora Vault is free and open source. If it is useful to you:
 
-- [sponsor its development](https://github.com/sponsors/TrungPQ15) to fund
-  fixes, testing on every platform and new features;
+- buy me a coffee once, or
+  [sponsor its development](https://github.com/sponsors/TrungPQ15) every month,
+  to fund fixes, testing on every platform and new features;
 - star the repository, or tell someone who needs a private AI workspace;
 - report bugs and suggest ideas in the
   [issues](https://github.com/TrungPQ15/lumora-vault-app/issues).
