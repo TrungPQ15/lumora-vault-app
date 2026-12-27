@@ -49,6 +49,27 @@ process.
 
 ## Install
 
+No source code or build tools are needed. Download the file for your system from
+the [releases page](https://github.com/TrungPQ15/lumora-vault-app/releases) and open it:
+
+| Your system                          | File to download                                      |
+| ------------------------------------ | ----------------------------------------------------- |
+| Mac with Apple silicon (M1 or newer) | `Lumora.Vault_<version>_aarch64.dmg`                  |
+| Mac with an Intel processor          | `Lumora.Vault_<version>_x64.dmg`                      |
+| Windows                              | `Lumora.Vault_<version>_x64-setup.exe`, or the `.msi` |
+| Ubuntu 24.04, Debian 13 or newer     | `Lumora.Vault_<version>_amd64.deb`                    |
+| Fedora, openSUSE                     | `Lumora.Vault-<version>-1.x86_64.rpm`                 |
+| Other Linux                          | `Lumora.Vault_<version>_amd64.AppImage`               |
+
+The installers are not signed with a paid developer certificate yet, so the system
+asks once before it opens the app:
+
+- **macOS:** drag the app to **Applications** and open it. Close the message, go to
+  **System Settings → Privacy & Security** and choose **Open Anyway**.
+- **Windows:** choose **More info → Run anyway**.
+
+Then set up the AI models, which also run on your computer:
+
 1. Install [Ollama](https://ollama.com/download) and pull the default models:
 
    ```sh
@@ -56,17 +77,9 @@ process.
    ollama pull nomic-embed-text
    ```
 
-2. Download the installer for your system from the
-   [releases page](https://github.com/TrungPQ15/lumora-vault-app/releases):
-   `.dmg` for macOS, `.msi` or `.exe` for Windows, `.AppImage`, `.deb` or
-   `.rpm` for Linux.
-
-3. Open Lumora Vault, create a collection, add a folder and ask a question.
+2. Open Lumora Vault, create a collection, add a folder and ask a question.
    **Settings** shows whether Ollama is running and lets you choose other
    installed models.
-
-The installers are not code-signed yet. On macOS, open the app with right-click
-→ **Open** the first time; on Windows, choose **More info → Run anyway**.
 
 To use Ollama on another address, start the app with
 `LUMORA_VAULT_OLLAMA_URL`, for example `http://192.168.1.20:11434`.
@@ -119,7 +132,7 @@ feature/…  ──PR──▶  develop  ──PR──▶  staging  ──PR─
 | `develop-ci.yml`   | pull requests into and pushes to `develop` | `checks.yml`: format, clippy for WebAssembly and desktop, Trunk build, secret scan, tests |
 | `main-pr-ci.yml`   | pull requests into `staging` and `main`    | The same checks, as the release gate                                   |
 | `staging-cd.yml`   | pushes to `staging`                        | Builds release-candidate installers for every platform (artifacts) and records a `staging` deployment |
-| `main-release.yml` | pushes to `main`                           | semantic-release creates `vX.Y.Z`; tauri-action attaches the installers; records a `production` deployment |
+| `main-release.yml` | pushes to `main`                           | semantic-release prepares `vX.Y.Z` as a draft; tauri-action attaches the installers; the `production` job then publishes it |
 
 The rulesets in [`.github/rulesets`](.github/rulesets) protect the three
 branches; see [CONTRIBUTING.md](CONTRIBUTING.md#branch-rules).
@@ -138,6 +151,19 @@ docs/        Architecture, coding rules, extending, screenshots
 
 - [lumora-vault](https://github.com/TrungPQ15/lumora-vault): the engine
   (`vault-core`) and a local HTTP API for scripts and other tools.
+
+## Support the project
+
+[![Buy me a coffee](docs/buy-me-a-coffee.svg)](https://github.com/sponsors/TrungPQ15?frequency=one-time)
+
+Lumora Vault is free and open source. If it is useful to you:
+
+- buy me a coffee once, or
+  [sponsor its development](https://github.com/sponsors/TrungPQ15) every month,
+  to fund fixes, testing on every platform and new features;
+- star the repository, or tell someone who needs a private AI workspace;
+- report bugs and suggest ideas in the
+  [issues](https://github.com/TrungPQ15/lumora-vault-app/issues).
 
 ## License
 

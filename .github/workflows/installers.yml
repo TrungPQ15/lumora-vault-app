@@ -1,7 +1,7 @@
 name: installers
 
 # Builds the desktop installers with tauri-action. Called by staging-cd.yml (a release candidate, kept as
-# workflow artifacts) and main-release.yml (attached to the GitHub release of the new version).
+# workflow artifacts) and main-release.yml (attached to the draft release of the new version).
 
 on:
   workflow_call:
@@ -15,7 +15,7 @@ on:
         type: string
         default: ""
       release:
-        description: Attach the installers to the GitHub release v<version> instead of keeping them as artifacts.
+        description: Attach the installers to the draft release v<version> instead of keeping them as artifacts.
         type: boolean
         default: false
 
@@ -38,8 +38,9 @@ jobs:
           - name: Windows
             os: windows-latest
             target: x86_64-pc-windows-msvc
+          # An older Ubuntu than ubuntu-latest: packages only start on systems at least as new as the builder.
           - name: Linux
-            os: ubuntu-latest
+            os: ubuntu-24.04
             target: x86_64-unknown-linux-gnu
     runs-on: ${{ matrix.os }}
     # A cold release build of LanceDB takes over an hour on the 3-core macOS runners.
@@ -83,13 +84,17 @@ jobs:
         with:
           tagName: v${{ inputs.version }}
           releaseName: v${{ inputs.version }}
-          releaseDraft: false
+          releaseDraft: true
           args: --target ${{ matrix.target }}
       - name: Build
         if: ${{ !inputs.release }}
         uses: tauri-apps/tauri-action@v1
         with:
           args: --target ${{ matrix.target }}
+      - name: Check the signature of the Mac app
+        # Without a sealed signature, Macs with Apple silicon call a downloaded app damaged.
+        if: runner.os == 'macOS'
+        run: codesign --verify --deep --strict --verbose=2 target/${{ matrix.target }}/release/bundle/macos/*.app
       - name: Keep as an artifact
         if: ${{ !inputs.release }}
         uses: actions/upload-artifact@v7
