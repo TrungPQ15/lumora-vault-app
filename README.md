@@ -49,6 +49,27 @@ process.
 
 ## Install
 
+No source code or build tools are needed. Download the file for your system from
+the [releases page](https://github.com/TrungPQ15/lumora-vault-app/releases) and open it:
+
+| Your system                          | File to download                                      |
+| ------------------------------------ | ----------------------------------------------------- |
+| Mac with Apple silicon (M1 or newer) | `Lumora.Vault_<version>_aarch64.dmg`                  |
+| Mac with an Intel processor          | `Lumora.Vault_<version>_x64.dmg`                      |
+| Windows                              | `Lumora.Vault_<version>_x64-setup.exe`, or the `.msi` |
+| Ubuntu 24.04, Debian 13 or newer     | `Lumora.Vault_<version>_amd64.deb`                    |
+| Fedora, openSUSE                     | `Lumora.Vault-<version>-1.x86_64.rpm`                 |
+| Other Linux                          | `Lumora.Vault_<version>_amd64.AppImage`               |
+
+The installers are not signed with a paid developer certificate yet, so the system
+asks once before it opens the app:
+
+- **macOS:** drag the app to **Applications** and open it. Close the message, go to
+  **System Settings → Privacy & Security** and choose **Open Anyway**.
+- **Windows:** choose **More info → Run anyway**.
+
+Then set up the AI models, which also run on your computer:
+
 1. Install [Ollama](https://ollama.com/download) and pull the default models:
 
    ```sh
@@ -56,17 +77,9 @@ process.
    ollama pull nomic-embed-text
    ```
 
-2. Download the installer for your system from the
-   [releases page](https://github.com/TrungPQ15/lumora-vault-app/releases):
-   `.dmg` for macOS, `.msi` or `.exe` for Windows, `.AppImage`, `.deb` or
-   `.rpm` for Linux.
-
-3. Open Lumora Vault, create a collection, add a folder and ask a question.
+2. Open Lumora Vault, create a collection, add a folder and ask a question.
    **Settings** shows whether Ollama is running and lets you choose other
    installed models.
-
-The installers are not code-signed yet. On macOS, open the app with right-click
-→ **Open** the first time; on Windows, choose **More info → Run anyway**.
 
 To use Ollama on another address, start the app with
 `LUMORA_VAULT_OLLAMA_URL`, for example `http://192.168.1.20:11434`.
