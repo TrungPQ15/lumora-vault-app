@@ -139,6 +139,16 @@ docs/        Architecture, coding rules, extending, screenshots
 - [lumora-vault](https://github.com/TrungPQ15/lumora-vault): the engine
   (`vault-core`) and a local HTTP API for scripts and other tools.
 
+## Support the project
+
+Lumora Vault is free and open source. If it is useful to you:
+
+- [sponsor its development](https://github.com/sponsors/TrungPQ15) to fund
+  fixes, testing on every platform and new features;
+- star the repository, or tell someone who needs a private AI workspace;
+- report bugs and suggest ideas in the
+  [issues](https://github.com/TrungPQ15/lumora-vault-app/issues).
+
 ## License
 
 [MIT](LICENSE)
