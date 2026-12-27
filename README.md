@@ -132,7 +132,7 @@ feature/…  ──PR──▶  develop  ──PR──▶  staging  ──PR─
 | `develop-ci.yml`   | pull requests into and pushes to `develop` | `checks.yml`: format, clippy for WebAssembly and desktop, Trunk build, secret scan, tests |
 | `main-pr-ci.yml`   | pull requests into `staging` and `main`    | The same checks, as the release gate                                   |
 | `staging-cd.yml`   | pushes to `staging`                        | Builds release-candidate installers for every platform (artifacts) and records a `staging` deployment |
-| `main-release.yml` | pushes to `main`                           | semantic-release creates `vX.Y.Z`; tauri-action attaches the installers; records a `production` deployment |
+| `main-release.yml` | pushes to `main`                           | semantic-release prepares `vX.Y.Z` as a draft; tauri-action attaches the installers; the `production` job then publishes it |
 
 The rulesets in [`.github/rulesets`](.github/rulesets) protect the three
 branches; see [CONTRIBUTING.md](CONTRIBUTING.md#branch-rules).
