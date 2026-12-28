@@ -97,20 +97,23 @@ function answerDialog(app, path) {
     $ErrorActionPreference = 'Stop'
     Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
     $element = [System.Windows.Automation.AutomationElement]
-    function Find($from, $scope, $property, $value) {
-      $condition = New-Object System.Windows.Automation.PropertyCondition($property, $value)
+    $scope = [System.Windows.Automation.TreeScope]
+    function Where-Is($property, $value) { New-Object System.Windows.Automation.PropertyCondition($property, $value) }
+    function Find($from, $where, $condition) {
       foreach ($try in 1..60) {
-        $found = $from.FindFirst($scope, $condition)
+        $found = $from.FindFirst($where, $condition)
         if ($found) { return $found }
         Start-Sleep -Milliseconds 250
       }
-      throw "nothing with $($property.ProgrammaticName) $value"
+      $seen = $element::RootElement.FindAll($scope::Children, [System.Windows.Automation.Condition]::TrueCondition)
+      throw "not found among: $(($seen | ForEach-Object { "$($_.Current.ProcessId) $($_.Current.ClassName) '$($_.Current.Name)'" }) -join '; ')"
     }
-    $window = Find $element::RootElement 'Children' $element::ProcessIdProperty ${app.pid}
-    $dialog = Find $window 'Descendants' $element::ClassNameProperty '#32770'
-    $field = Find $dialog 'Descendants' $element::AutomationIdProperty '1152'
+    $own = Where-Is $element::ProcessIdProperty ${app.pid}
+    $kind = Where-Is $element::ClassNameProperty '#32770'
+    $dialog = Find $element::RootElement $scope::Children (New-Object System.Windows.Automation.AndCondition($own, $kind))
+    $field = Find $dialog $scope::Descendants (Where-Is $element::AutomationIdProperty '1152')
     $field.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue('${path}')
-    $button = Find $dialog 'Children' $element::AutomationIdProperty '1'
+    $button = Find $dialog $scope::Children (Where-Is $element::AutomationIdProperty '1')
     $button.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
   `);
 }
