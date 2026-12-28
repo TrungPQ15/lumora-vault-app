@@ -6,6 +6,7 @@ use leptos::task::spawn_local;
 
 use crate::api;
 use crate::app::{Page, use_app};
+use crate::format;
 use crate::i18n::use_i18n;
 use crate::icons::{Icon, Svg};
 use crate::markdown;
@@ -325,7 +326,7 @@ fn Citations(citations: Vec<Citation>) -> impl IntoView {
                             <div class="citation-detail">
                                 <p class="excerpt">{c.excerpt.clone()}</p>
                                 <div class="row">
-                                    <code class="path" title=c.path.clone()>{c.path.clone()}</code>
+                                    <code class="path" title=format::path(&c.path)>{format::path(&c.path)}</code>
                                     <button
                                         class="ghost small"
                                         on:click=move |_| {

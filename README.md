@@ -131,7 +131,8 @@ feature/…  ──PR──▶  develop  ──PR──▶  staging  ──PR─
 | `branch-flow.yml`  | pull requests into the three branches      | Fails a pull request that skips a step, such as a feature into `main`  |
 | `develop-ci.yml`   | pull requests into and pushes to `develop` | `checks.yml`: format, clippy for WebAssembly and desktop, Trunk build, secret scan, tests |
 | `main-pr-ci.yml`   | pull requests into `staging` and `main`    | The same checks, as the release gate                                   |
-| `staging-cd.yml`   | pushes to `staging`                        | Builds release-candidate installers for every platform (artifacts) and records a `staging` deployment |
+| `staging-cd.yml`   | pushes to `staging`                        | Builds release-candidate installers for every platform (artifacts), installs and uses the Windows ones, and records a `staging` deployment |
+| `windows-check.yml` | `staging-cd.yml`, by hand                 | Installs the app on a clean Windows machine, reads documents into it and asks a question |
 | `main-release.yml` | pushes to `main`                           | semantic-release prepares `vX.Y.Z` as a draft; tauri-action attaches the installers; the `production` job then publishes it |
 
 The rulesets in [`.github/rulesets`](.github/rulesets) protect the three
