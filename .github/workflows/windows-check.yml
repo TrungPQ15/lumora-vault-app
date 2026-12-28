@@ -1,0 +1,65 @@
+name: windows-check
+
+# Installs the app on a clean Windows machine from the file people download, opens it and uses it.
+# staging-cd.yml calls it with the installers of the release candidate. Started by hand, or by a pull request
+# that changes the check, it takes the installers of the latest release.
+
+on:
+  workflow_call:
+    inputs:
+      artifact:
+        description: Workflow artifact that holds the installers; empty takes the latest release.
+        type: string
+        default: ""
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/windows-check.yml
+      - scripts/windows-check.mjs
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Installed from .${{ matrix.installer }}
+    strategy:
+      fail-fast: false
+      matrix:
+        installer: [exe, msi]
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - name: Take the installers of the release candidate
+        if: inputs.artifact != ''
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ inputs.artifact }}
+          path: installers
+      - name: Download the installers of the latest release
+        if: inputs.artifact == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download --pattern "*.${{ matrix.installer }}" --dir installers --repo "$GITHUB_REPOSITORY"
+      - name: Install, open and use the app
+        run: node scripts/windows-check.mjs "$(find installers -name '*.${{ matrix.installer }}')" picture.png
+      - name: Keep a picture of the window
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: windows-${{ matrix.installer }}
+          path: picture.png
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Show the picture (temporary)
+        if: always()
+        run: base64 -w0 picture.png || true
