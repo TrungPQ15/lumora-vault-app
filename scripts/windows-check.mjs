@@ -116,10 +116,23 @@ function answerDialog(app, path) {
       [DllImport("user32.dll", CharSet = CharSet.Unicode)]
       public static extern IntPtr SendMessage(IntPtr window, int message, IntPtr number, string text);
       [DllImport("user32.dll")]
-      public static extern bool PostMessage(IntPtr window, int message, IntPtr number, IntPtr more);'
-    $WM_SETTEXT = 0x000C; $WM_COMMAND = 0x0111; $IDOK = 1
-    [void]$user32::SendMessage($field.Current.NativeWindowHandle, $WM_SETTEXT, 0, '${path}')
-    [void]$user32::PostMessage($dialog.Current.NativeWindowHandle, $WM_COMMAND, $IDOK, 0)
+      public static extern bool PostMessage(IntPtr window, int message, IntPtr number, IntPtr more);
+      [DllImport("user32.dll")]
+      public static extern IntPtr GetDlgItem(IntPtr dialog, int id);
+      [DllImport("user32.dll")]
+      public static extern bool IsWindow(IntPtr window);'
+    $WM_SETTEXT = 0x000C; $BM_CLICK = 0x00F5; $OK = 1
+    $box = [IntPtr]$dialog.Current.NativeWindowHandle
+    $edit = [IntPtr]$field.Current.NativeWindowHandle
+    # The dialog overwrites the path when it is still filling itself in, so try until it closes.
+    foreach ($try in 1..10) {
+      [void]$user32::SendMessage($edit, $WM_SETTEXT, 0, '${path}')
+      [void]$user32::PostMessage($user32::GetDlgItem($box, $OK), $BM_CLICK, 0, 0)
+      Start-Sleep -Seconds 1
+      if (-not $user32::IsWindow($box)) { exit 0 }
+    }
+    $parts = $dialog.FindAll($scope::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
+    throw "the dialog stays open: $(($parts | ForEach-Object { "$($_.Current.AutomationId) $($_.Current.ClassName) '$($_.Current.Name)'" }) -join '; ')"
   `);
 }
 
