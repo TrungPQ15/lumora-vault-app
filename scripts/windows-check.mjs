@@ -91,6 +91,30 @@ async function close(app) {
   await until("closing WebView2", 15, () => browsers() === "");
 }
 
+// Answers the folder dialog of Windows as a person does: fills in the path and presses the button.
+function answerDialog(app, path) {
+  powershell(`
+    $ErrorActionPreference = 'Stop'
+    Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+    $element = [System.Windows.Automation.AutomationElement]
+    function Find($from, $scope, $property, $value) {
+      $condition = New-Object System.Windows.Automation.PropertyCondition($property, $value)
+      foreach ($try in 1..60) {
+        $found = $from.FindFirst($scope, $condition)
+        if ($found) { return $found }
+        Start-Sleep -Milliseconds 250
+      }
+      throw "nothing with $($property.ProgrammaticName) $value"
+    }
+    $window = Find $element::RootElement 'Children' $element::ProcessIdProperty ${app.pid}
+    $dialog = Find $window 'Descendants' $element::ClassNameProperty '#32770'
+    $field = Find $dialog 'Descendants' $element::AutomationIdProperty '1152'
+    $field.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue('${path}')
+    $button = Find $dialog 'Children' $element::AutomationIdProperty '1'
+    $button.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+  `);
+}
+
 async function connect() {
   const target = await until("the page", 30, async () => {
     const targets = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json();
@@ -162,7 +186,7 @@ const type = (page, selector, value) =>
 
 const COLLECTION = "Sổ tay công ty";
 
-async function use(page) {
+async function use(app, page) {
   await until("Ollama connected", 15, async () => (await text(page)).includes("Ollama connected"));
 
   // Spaces and Vietnamese letters, as in real folder names.
@@ -178,13 +202,8 @@ async function use(page) {
   await page.run(() => document.querySelector(".collection-card").click());
   console.log("A collection was created.");
 
-  // The folder dialog of Windows cannot be driven from here, so its answer is given in its place.
-  await page.run((folder) => {
-    const core = window.__TAURI__.core;
-    const invoke = core.invoke;
-    core.invoke = (command, ...rest) => (command === "pick_folder" ? Promise.resolve(folder) : invoke(command, ...rest));
-  }, folder);
   await press(page, "button", "Add folder");
+  answerDialog(app, folder);
   await until("reading the folder", 60, async () => (await text(page)).includes("Done: 2 added"));
   console.log("A Markdown and a text file were read into it.");
 
@@ -227,7 +246,7 @@ try {
     // A wrong content security policy leaves an empty page in a normal window.
     await until("the interface", 30, async () => (await text(page)).includes("Ask your documents"));
     console.log("The interface is shown.");
-    await use(page);
+    await use(app, page);
   } catch (error) {
     await page.photograph(picture);
     throw error;
