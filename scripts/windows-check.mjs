@@ -9,7 +9,7 @@
 
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, realpathSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -226,6 +226,11 @@ async function use(app, page) {
   await press(page, "button", "Add folder");
   answerDialog(app, folder);
   await until("reading the folder", 60, async () => (await text(page)).includes("2 documents · 2 passages"));
+  // The panel is built anew when the counts change, so look again after the list has been refreshed.
+  await sleep(1000);
+  const shown = await text(page);
+  assert.ok(shown.includes("Done: 2 added"), "the report of the reading stays on the screen");
+  assert.ok(shown.includes(realpathSync.native(folder)) && !shown.includes("\\\\?\\"), "paths are shown as people know them");
   console.log("A Markdown and a text file were read into it.");
 
   await press(page, ".nav-item", "Ask");
