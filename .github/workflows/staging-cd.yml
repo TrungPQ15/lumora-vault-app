@@ -23,9 +23,15 @@ jobs:
       ref: ${{ github.sha }}
     secrets: inherit
 
+  windows:
+    needs: candidate
+    uses: ./.github/workflows/windows-check.yml
+    with:
+      artifact: lumora-vault-x86_64-pc-windows-msvc
+
   publish:
     name: Publish to staging
-    needs: candidate
+    needs: [candidate, windows]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     # Records a "staging" deployment on the repository, linked to this run and its release-candidate artifacts.

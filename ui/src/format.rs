@@ -29,6 +29,17 @@ pub fn date_time(timestamp: &str) -> String {
     }
 }
 
+/// A path as people know it. Windows gives full paths as `\\?\C:\…` or `\\?\UNC\server\…`.
+pub fn path(path: &str) -> String {
+    match path.strip_prefix(r"\\?\") {
+        Some(rest) => match rest.strip_prefix(r"UNC\") {
+            Some(share) => format!(r"\\{share}"),
+            None => rest.to_owned(),
+        },
+        None => path.to_owned(),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -39,6 +50,13 @@ mod tests {
         assert_eq!(bytes(2048), "2.0 KB");
         assert_eq!(bytes(5 * 1024 * 1024), "5.0 MB");
         assert_eq!(bytes(-1), "0 B");
+    }
+
+    #[test]
+    fn formats_paths() {
+        assert_eq!(path(r"\\?\C:\Tài liệu\a.md"), r"C:\Tài liệu\a.md");
+        assert_eq!(path(r"\\?\UNC\nas\docs\a.md"), r"\\nas\docs\a.md");
+        assert_eq!(path("/home/an/a.md"), "/home/an/a.md");
     }
 
     #[test]
