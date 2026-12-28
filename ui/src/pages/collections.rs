@@ -5,7 +5,7 @@ use leptos::task::spawn_local;
 
 use crate::api;
 use crate::app::use_app;
-use crate::format::{bytes, date};
+use crate::format::{self, bytes, date};
 use crate::i18n::use_i18n;
 use crate::icons::{Icon, Svg};
 use crate::types::{CollectionSummary, Document, IngestProgress, IngestReport};
@@ -17,6 +17,16 @@ pub fn CollectionsPage() -> impl IntoView {
     let name = RwSignal::new(String::new());
     let selected = RwSignal::new(None::<String>);
     let creating = RwSignal::new(false);
+    // Only the id and the name, not the counts: they change when a folder has been read, and building the
+    // panel again at that moment would throw away the report it is about to show.
+    let open = Memo::new(move |_| {
+        let id = selected.get()?;
+        state.collections.with(|all| {
+            all.iter()
+                .find(|c| c.id == id)
+                .map(|c| (c.id.clone(), c.name.clone()))
+        })
+    });
 
     let create = move || {
         let value = name.get_untracked().trim().to_owned();
@@ -91,10 +101,7 @@ pub fn CollectionsPage() -> impl IntoView {
             </Show>
 
             {move || {
-                selected
-                    .get()
-                    .and_then(|id| state.collections.get().into_iter().find(|c| c.id == id))
-                    .map(|collection| view! { <CollectionDetail collection selected /> })
+                open.get().map(|(id, name)| view! { <CollectionDetail id name selected /> })
             }}
         </div>
     }
@@ -134,17 +141,14 @@ fn CollectionCard(
 }
 
 #[component]
-fn CollectionDetail(
-    collection: CollectionSummary,
-    selected: RwSignal<Option<String>>,
-) -> impl IntoView {
+fn CollectionDetail(id: String, name: String, selected: RwSignal<Option<String>>) -> impl IntoView {
     let i18n = use_i18n();
     let state = use_app();
     let documents = RwSignal::new(Vec::<Document>::new());
     let progress = RwSignal::new(None::<IngestProgress>);
     let report = RwSignal::new(None::<IngestReport>);
     let ingesting = RwSignal::new(false);
-    let id = StoredValue::new(collection.id.clone());
+    let id = StoredValue::new(id);
 
     let load_documents = move || {
         spawn_local(async move {
@@ -218,7 +222,7 @@ fn CollectionDetail(
     view! {
         <section class="panel">
             <header class="panel-header">
-                <h2>{collection.name.clone()}</h2>
+                <h2>{name}</h2>
                 <div class="row">
                     <button class="primary" on:click=add_folder disabled=move || ingesting.get()>
                         <Svg icon=Icon::Folder />
@@ -246,7 +250,7 @@ fn CollectionDetail(
                                             &[("processed", p.processed.to_string()), ("total", p.total.to_string())],
                                         )}
                                     </span>
-                                    <span class="muted small path">{p.current.clone()}</span>
+                                    <span class="muted small path">{format::path(&p.current)}</span>
                                 </div>
                                 <progress max="100" value=percent></progress>
                             </div>
@@ -291,7 +295,7 @@ fn CollectionDetail(
                                                 .map(|f| {
                                                     view! {
                                                         <li>
-                                                            <code>{f.path.clone()}</code>
+                                                            <code>{format::path(&f.path)}</code>
                                                             <span class="muted small">{f.reason.clone()}</span>
                                                         </li>
                                                     }
@@ -329,8 +333,8 @@ fn CollectionDetail(
                                     <tr>
                                         <td>
                                             <div class="doc-title">{document.title.clone()}</div>
-                                            <div class="muted small path" title=document.path.clone()>
-                                                {document.path.clone()}
+                                            <div class="muted small path" title=format::path(&document.path)>
+                                                {format::path(&document.path)}
                                             </div>
                                         </td>
                                         <td class="nowrap">{bytes(document.bytes)}</td>
