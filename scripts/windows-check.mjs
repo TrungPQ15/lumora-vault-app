@@ -225,7 +225,7 @@ async function use(app, page) {
 
   await press(page, "button", "Add folder");
   answerDialog(app, folder);
-  await until("reading the folder", 60, async () => (await text(page)).includes("Done: 2 added"));
+  await until("reading the folder", 60, async () => (await text(page)).includes("2 documents · 2 passages"));
   console.log("A Markdown and a text file were read into it.");
 
   await press(page, ".nav-item", "Ask");
