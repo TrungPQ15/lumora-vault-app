@@ -112,9 +112,14 @@ function answerDialog(app, path) {
     $kind = Where-Is $element::ClassNameProperty '#32770'
     $dialog = Find $element::RootElement $scope::Children (New-Object System.Windows.Automation.AndCondition($own, $kind))
     $field = Find $dialog $scope::Descendants (Where-Is $element::AutomationIdProperty '1152')
-    $field.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue('${path}')
-    $button = Find $dialog $scope::Children (Where-Is $element::AutomationIdProperty '1')
-    $button.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+    $user32 = Add-Type -PassThru -Name User32 -Namespace Check -MemberDefinition '
+      [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+      public static extern IntPtr SendMessage(IntPtr window, int message, IntPtr number, string text);
+      [DllImport("user32.dll")]
+      public static extern bool PostMessage(IntPtr window, int message, IntPtr number, IntPtr more);'
+    $WM_SETTEXT = 0x000C; $WM_COMMAND = 0x0111; $IDOK = 1
+    [void]$user32::SendMessage($field.Current.NativeWindowHandle, $WM_SETTEXT, 0, '${path}')
+    [void]$user32::PostMessage($dialog.Current.NativeWindowHandle, $WM_COMMAND, $IDOK, 0)
   `);
 }
 
