@@ -1,8 +1,8 @@
 name: windows-check
 
 # Installs the app on a clean Windows machine from the file people download, opens it and uses it.
-# staging-cd.yml calls it with the installers of the release candidate. Started by hand, or by a pull request
-# that changes the check, it takes the installers of the latest release.
+# staging-cd.yml calls it with the installers of the release candidate. Started by hand, it takes the
+# installers of the latest release.
 
 on:
   workflow_call:
@@ -12,10 +12,6 @@ on:
         type: string
         default: ""
   workflow_dispatch:
-  pull_request:
-    paths:
-      - .github/workflows/windows-check.yml
-      - scripts/windows-check.mjs
 
 permissions:
   contents: read
@@ -60,6 +56,3 @@ jobs:
           path: picture.png
           if-no-files-found: ignore
           retention-days: 14
-      - name: Show the picture (temporary)
-        if: always()
-        run: base64 -w0 picture.png || true
