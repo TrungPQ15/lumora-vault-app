@@ -92,6 +92,8 @@
   "settings.about": "关于",
   "settings.about_body": "Lumora Vault 是开源软件。文档、段落和对话只保存在这台电脑的应用数据文件夹中。",
   "settings.version": "版本 {version}",
+  "support.action": "支持本项目",
+  "support.hint": "Lumora Vault 完全免费。此按钮会在浏览器中打开 GitHub 上的赞助页面，不会发送文档中的任何内容。",
   "error.with_detail": "{summary}：{detail}",
   "error.runtime_unavailable": "Ollama 未运行。请启动后重试。",
   "error.model_error": "模型无法回答",
@@ -104,5 +106,6 @@
   "error.json_error": "应用收到了无法识别的数据。",
   "error.dialog": "无法打开文件夹选择器。",
   "error.opener": "无法在文件夹中显示该文件。",
+  "error.browser": "无法打开浏览器。",
   "error.unexpected": "出现了问题"
 }

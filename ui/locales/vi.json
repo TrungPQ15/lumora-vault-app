@@ -92,6 +92,8 @@
   "settings.about": "Giới thiệu",
   "settings.about_body": "Lumora Vault là phần mềm mã nguồn mở. Tài liệu, các đoạn và cuộc trò chuyện chỉ được lưu trong thư mục dữ liệu ứng dụng trên máy này.",
   "settings.version": "Phiên bản {version}",
+  "support.action": "Ủng hộ dự án",
+  "support.hint": "Lumora Vault miễn phí. Nút này mở trang ủng hộ trên GitHub bằng trình duyệt của bạn. Không có gì trong tài liệu của bạn được gửi đi.",
   "error.with_detail": "{summary}: {detail}",
   "error.runtime_unavailable": "Ollama chưa chạy. Hãy mở Ollama rồi thử lại.",
   "error.model_error": "Mô hình không trả lời được",
@@ -104,5 +106,6 @@
   "error.json_error": "Ứng dụng nhận được dữ liệu không đọc được.",
   "error.dialog": "Không mở được hộp chọn thư mục.",
   "error.opener": "Không mở được thư mục chứa tệp.",
+  "error.browser": "Không mở được trình duyệt.",
   "error.unexpected": "Đã có lỗi xảy ra"
 }
