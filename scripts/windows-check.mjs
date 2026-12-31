@@ -63,6 +63,10 @@ const browsers = () =>
     `Get-CimInstance Win32_Process -Filter "name='msedgewebview2.exe'" | ForEach-Object { $_.CommandLine } | Where-Object { $_ -like '*com.lumora*' }`,
   );
 
+// Reads the command lines of the browser that people use, not of the web view inside the app.
+const visited = () =>
+  powershell(`Get-CimInstance Win32_Process -Filter "name='msedge.exe'" | ForEach-Object { $_.CommandLine }`);
+
 function install(file) {
   if (file.toLowerCase().endsWith(".msi")) execFileSync("msiexec", ["/i", file, "/qn", "/norestart"]);
   else execFileSync(file, ["/S"]);
@@ -252,6 +256,11 @@ async function use(app, page) {
   await until("the passage", 10, async () => (await text(page)).includes("14 days of paid leave a year"));
   await page.photograph(picture);
   console.log(`A question was answered with its source: ${source}`);
+
+  await press(page, ".nav-item", "Settings");
+  await press(page, "button", "Support the project");
+  await until("the sponsor page in the browser", 30, () => visited().includes("https://github.com/sponsors/TrungPQ15"));
+  console.log("The support button opened the sponsor page in the browser.");
 }
 
 await new Promise((done) => ollama.listen(0, "127.0.0.1", done));
