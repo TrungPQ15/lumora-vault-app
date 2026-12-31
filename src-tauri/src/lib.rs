@@ -44,6 +44,7 @@ pub fn run() {
             commands::delete_run,
             commands::pick_folder,
             commands::reveal_path,
+            commands::open_sponsor_page,
         ])
         .run(tauri::generate_context!())
         .expect("Lumora Vault failed to start");

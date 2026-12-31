@@ -249,3 +249,8 @@ pub async fn reveal_path(path: &str) -> ApiResult<()> {
     }
     call("reveal_path", &Args { path }).await
 }
+
+/// Open the sponsor page in the browser.
+pub async fn open_sponsor_page() -> ApiResult<()> {
+    call("open_sponsor_page", &NoArgs {}).await
+}

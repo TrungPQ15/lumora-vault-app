@@ -92,6 +92,8 @@
   "settings.about": "About",
   "settings.about_body": "Lumora Vault is open source. Documents, passages and conversations are stored only in this computer's app data folder.",
   "settings.version": "Version {version}",
+  "support.action": "Support the project",
+  "support.hint": "Lumora Vault is free. This opens its sponsor page on GitHub in your browser. Nothing from your documents is sent.",
   "error.with_detail": "{summary}: {detail}",
   "error.runtime_unavailable": "Ollama is not running. Start it, then try again.",
   "error.model_error": "The model could not answer",
@@ -104,5 +106,6 @@
   "error.json_error": "The app received data it did not understand.",
   "error.dialog": "The folder picker could not be opened.",
   "error.opener": "The file could not be shown in its folder.",
+  "error.browser": "Your browser could not be opened.",
   "error.unexpected": "Something went wrong"
 }

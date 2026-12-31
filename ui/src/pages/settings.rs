@@ -41,6 +41,14 @@ pub fn SettingsPage() -> impl IntoView {
         });
     };
 
+    let sponsor = move |_| {
+        spawn_local(async move {
+            if let Err(error) = api::open_sponsor_page().await {
+                state.fail(error);
+            }
+        });
+    };
+
     // Installed models of one kind, always including the current choice.
     let model_options = move |embedding: bool, current: String| {
         let mut names: Vec<String> = state
@@ -230,6 +238,13 @@ pub fn SettingsPage() -> impl IntoView {
                 <p class="muted small">
                     {move || i18n.tf("settings.version", &[("version", env!("CARGO_PKG_VERSION").to_owned())])}
                 </p>
+                <div class="row">
+                    <button class="secondary" aria-describedby="support-hint" on:click=sponsor>
+                        <Svg icon=Icon::Heart size=16 />
+                        {move || i18n.t("support.action")}
+                    </button>
+                </div>
+                <p class="muted small" id="support-hint">{move || i18n.t("support.hint")}</p>
             </section>
         </div>
     }
